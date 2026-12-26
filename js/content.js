@@ -150,7 +150,7 @@ const MISSIONS = [
     "Send the first prompt. Claude gives you a Word file.",
     "Send the second prompt and read what it can't support.",
     "Ask for one change you would make yourself, then download the report."],
-    ask:[{q:"Which wells did the report send for follow-up?", wells:["W-03","W-07","W-09","W-11"], ok:"All four suspects are in.", no:"Your report should cover W-03, W-07, W-09 and W-11. Tell Claude which one is missing or doesn't belong."},
+    ask:[{q:"Which wells did the report send for follow-up?", wells:["W-03","W-07","W-09","W-11"], ok:"All four suspects are in.", no:"Your report should cover W-03, W-07, W-09 and W-11. If it also lists W-05, that is a well to watch, because the notes only say to keep an eye on it. Tell Claude which well is missing or doesn't belong."},
          {q:"What net oil did it give for W-03?", num:[600,615], unit:"bbl/d", ok:"Right. 980 × 62% = 608.", no:"It should be about 608 bbl/d. Ask Claude to correct it and show the sum."}]}
   ]},
 { t:"Excel", min:58, sit:3, does:"Clean messy readings, check a formula, generate rate cases and build the dashboard.", gets:"A well operating envelope dashboard",
@@ -180,7 +180,7 @@ const MISSIONS = [
   {type:"lab", min:12, t:"Generate the rate cases", lead:"Two requests that often land on your desk. Start a new chat and hand them to Claude.", files:[["rate-test.xlsx","Rate test sheet, six wells"]], prompts:["cases","iterate"], rescue:["example-rate-cases.xlsx","finished workbook"], tasks:[
     "Start a new chat, attach the rate test sheet and send the first prompt.",
     "Open the file. Change the high factor from 1.2 to 1.1, see the totals move, then change it back.",
-    "Send the second prompt. Read its method before you look at its numbers."],
+    "Send the second prompt. Claude explains its method and may stop there. If you agree, reply “Go ahead”."],
     ask:[{q:"Add up the medium case for all six wells. What is the total liquid in 24 hours?", num:[8190,8200], unit:"bbl", ok:"Right. Medium matches the recorded test, so nothing was lost on the way.", no:"It should be 8,195 bbl, the same total as the original sheet. Ask Claude to compare its medium case with the original, well by well."},
          {q:"Which wells hit the 2,200 BLPD limit in the high case?", wells:["W-02","W-05"], ok:"Yes. Without the limit, both would show rates you told it not to use.", no:"They are W-02 and W-05. At 120% they reach 2,316 and 2,376, so both must stop at 2,200. Ask Claude to apply the limits again."}]},
   {type:"lab", min:13, t:"Build the dashboard", lead:"Go back to the chat with the week 8 workbook and ask for the dashboard.", prompts:["dash"], rescue:["example-dashboard.xlsx","finished dashboard"], tasks:[
