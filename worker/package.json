@@ -1,7 +1,0 @@
-{
-  "name": "wells-ai-tutor",
-  "private": true,
-  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
-  "devDependencies": { "wrangler": "^4.177.0" },
-  "cloudflare": { "bindings": { "GROQ_API_KEY": { "description": "Your free key from console.groq.com/keys. It is stored as a secret and never shown on the course page." } } }
-}

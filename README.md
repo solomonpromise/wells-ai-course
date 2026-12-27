@@ -40,13 +40,14 @@ The **Tutor** button opens two helpers:
 - **Course guide.** Prepared explanations, hints and answers. No AI, so it always works.
 - **AI tutor.** A chat that runs on a free AI model at Groq. When it can't be reached, the course guide answers instead.
 
-A page on GitHub can't keep an API key secret, so the key sits in a small free helper on Cloudflare, in `worker/`. To set it up:
+A page on GitHub can't keep an API key secret, so the key sits in a small free helper on Cloudflare. Its code is `worker/index.js` and its settings are `wrangler.jsonc`. To set it up:
 
 1. Create a free key at https://console.groq.com/keys.
-2. Open https://deploy.workers.cloudflare.com/?url=https://github.com/solomonpromise/wells-ai-course/tree/main/worker, sign in to Cloudflare, and paste the key where it asks for `GROQ_API_KEY`.
-3. Copy the address it gives you (it ends in `workers.dev`) into `TUTOR_URL` in `js/tutor-config.js`, then push.
+2. In the Cloudflare dashboard, open **Workers & Pages**, create an application, import this repository and deploy it.
+3. Open the new Worker, then **Settings**, **Variables and Secrets**, **Add**. Choose the type **Secret**, name it `GROQ_API_KEY`, paste the key and choose **Deploy**.
+4. Put the Worker's address in `TUTOR_URL` in `js/tutor-config.js`, then push.
 
-Never put the key in this repository. The helper only answers the address in `ALLOWED_ORIGINS` in `worker/wrangler.jsonc`, so change that if the course moves. Groq's free plan has daily limits, and models are replaced from time to time. If the tutor stops answering, check the model names in the same file against https://console.groq.com/docs/models.
+Never put the key in this repository. The helper only answers the address in `ALLOWED_ORIGINS` in `wrangler.jsonc`, so change that if the course moves. Groq's free plan has daily limits, and models are replaced from time to time. If the tutor stops answering, check the model names in the same file against https://console.groq.com/docs/models.
 
 ## Good to know
 
