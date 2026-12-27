@@ -86,7 +86,7 @@ function chatBox(el,{log=[],chips=[],prepared={},onAnswer=()=>{},onChange=()=>{}
     if(r.text){ const a={role:"assistant",content:r.text}; log.push(a); add(a); }
     else if(prepared[t]){ const a={role:"assistant",content:prepared[t],note:`${WHY_NOT[r.error]||WHY_NOT.offline} This answer was written in advance.`}; log.push(a); add(a); }
     else { log.pop(); const f=lookUp(t), d=document.createElement("div"); d.className="msg assistant"; d.innerHTML=`<p><b>${WHY_NOT[r.error]||WHY_NOT.offline}</b></p>${f.length?`<p>The course guide has this:</p>${found(f)}`:`<p>Try the course guide. It works without AI.</p>`}`; const L=$(".log",el); L.append(d); show(L); }
-    onChange(log); onAnswer(t,Boolean(r.text));
+    reveal($(".log",el).lastElementChild); onChange(log); onAnswer(t,Boolean(r.text));
   };
   el.redraw=draw; draw();
   return {send,redraw:draw};
