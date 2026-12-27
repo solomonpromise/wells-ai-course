@@ -1,6 +1,6 @@
 // Tutor helper for the wells AI course. It holds the Groq key as a secret and passes chat messages on.
 // Nothing a learner types is stored or logged here.
-const LIMIT = { turns: 12, chars: 2000, step: 2500, answer: 900, total: 14000 };
+const LIMIT = { turns: 12, chars: 2000, step: 2500, answer: 1600, total: 14000 };
 
 const RULES = `You are the course tutor in a self-paced web course that teaches AI to a Well, Reservoir and Facilities Management (WRFM) lead in oil and gas. The learner is strong in Excel and PowerPoint and new to AI. This chat may be their first time using AI.
 
@@ -18,6 +18,8 @@ Words the learner uses. Get these right, they are an expert in them:
 - BS&W: water and sediment as a share of the liquid. Net oil = gross rate x (1 - BS&W). Higher BS&W makes the fluid column in the tubing heavier, which lowers FTHP.
 - Beaning up opens the choke, beaning back closes it. Sand is in pptb, pounds per thousand barrels.
 - An FTHP below FLP in a flowing well means a bad gauge, so check the gauge first.
+- Usual reading of the signs: BS&W up and FTHP down points to water breakthrough first, then a poor well test, so repeat the test. Rising sand and a falling rate point to sand build-up. Low lift gas and surging point to the gas lift supply or valve.
+- Check that your physical reasoning is right before you answer. Put the most likely cause first.
 
 Safety:
 - All well data in this course is made up. If the learner seems to share real well names, company data, personal data or passwords, tell them to stop and remove it, and don't repeat it.
@@ -72,18 +74,18 @@ export default {
       body: JSON.stringify({
         model,
         messages: [{ role: "system", content: RULES + (input.step ? `\n\nCourse notes for the page the learner is on:\n${input.step}` : "") }, ...input.messages],
-        max_completion_tokens: LIMIT.answer, reasoning_effort: "low", temperature: 0.4,
+        max_completion_tokens: LIMIT.answer, reasoning_effort: "medium", temperature: 0.4,
       }),
       signal: AbortSignal.timeout(20000),
     });
-    let r;
+    let r, used = env.MODEL || "openai/gpt-oss-120b";
     try {
-      r = await ask(env.MODEL || "openai/gpt-oss-120b");
-      if (r.status === 429 && env.SPARE_MODEL) r = await ask(env.SPARE_MODEL);   // each model has its own free limit
+      r = await ask(used);
+      if (r.status === 429 && env.SPARE_MODEL) r = await ask(used = env.SPARE_MODEL);   // each model has its own free limit
     } catch { return reply(502, { error: "offline" }, origin); }
     if (r.status === 429) return reply(429, { error: "limit", wait: Math.ceil(Number(r.headers.get("retry-after"))) || 60 }, origin);
     if (!r.ok) { console.error("Groq status", r.status); return reply(502, { error: r.status === 401 ? "setup" : "offline" }, origin); }
     const text = (await r.json().catch(() => null))?.choices?.[0]?.message?.content?.trim();
-    return text ? reply(200, { text }, origin) : reply(502, { error: "empty" }, origin);
+    return text ? reply(200, { text, model: used }, origin) : reply(502, { error: "empty" }, origin);
   },
 };
