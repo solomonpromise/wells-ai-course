@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wells-ai-tutor",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://solomonpromise.github.io",
+    "MODEL": "openai/gpt-oss-120b",
+    "SPARE_MODEL": "openai/gpt-oss-20b"
+  },
+  "ratelimits": [
+    { "name": "PER_MINUTE", "namespace_id": "4107", "simple": { "limit": 8, "period": 60 } }
+  ]
+}
