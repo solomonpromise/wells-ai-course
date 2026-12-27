@@ -1,8 +1,8 @@
 // Progress is kept in this browser only.
-const KEY = "wells-ai-course-v2";
-const fresh = () => ({done:{}, data:{}});
+const KEY = "wells-ai-course-v3";
+const fresh = () => ({v:3, done:{}, data:{}});
 let S = fresh();
-try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.done && s.data) S = s; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.v === 3 && s.done && s.data) S = s; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); return true; } catch (e) { return false; } };
 const stepDone = (m,i) => !!S.done[m+"."+i];
 const markStep = (m,i) => { S.done[m+"."+i] = 1; save(); };
@@ -21,7 +21,7 @@ const makeCode = () => "WELL." + toB64(JSON.stringify(S));
 const readCode = c => {                                  // returns true when the code was valid
   try {
     const t = c.replace(/\s/g,""); if (!t.startsWith("WELL.")) return false;
-    const s = JSON.parse(fromB64(t.slice(5))); if (!s.done || !s.data) return false;
+    const s = JSON.parse(fromB64(t.slice(5))); if (s.v !== 3 || !s.done || !s.data) return false;
     const n = fresh();
     for (const k in s.done) if (/^[0-6]\.\d{1,2}$/.test(k)) n.done[k] = 1;
     for (const k in s.data) if (typeof s.data[k] === "string") n.data[k.slice(0,40)] = s.data[k].slice(0,4000);

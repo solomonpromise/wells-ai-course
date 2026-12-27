@@ -19,18 +19,21 @@ function landing(){
 }
 
 function player(m,i){
-  const M=MISSIONS[m], s=M.steps[i], n=M.steps.length;
+  const M=MISSIONS[m], s=M.steps[i], n=M.steps.length, key=m+"_"+i, open=stepDone(m,i)||S.data["o"+key]==="1";
+  stepChanged(m,i);
   document.title = `${s.t}, ${M.t}`;
   app.innerHTML = `<div class="play ${m===LAST?"dark":""}" style='--b:${ROCK[m][0]};--lit:${ROCK[m][1]}'>
   <nav class="shaft" aria-label="Steps in this mission">${M.steps.map((x,j)=>`<a href="#m${m+1}-${j+1}" class="${stepDone(m,j)?"case":"open"} ${j===i?"now":""}" style="flex:${x.min}" ${j===i?'aria-current="step"':""} aria-label="Step ${j+1}: ${x.t}${stepDone(m,j)?", done":""}">${j===i?BIT:""}</a>`).join("")}</nav>
   <main class="work"><header><a href="#home">Course outline</a><span>${M.t}, step ${i+1} of ${n}, ${s.min} min</span></header>
-  <h1 tabindex="-1">${s.t}</h1><p class="lead">${s.lead}</p><div class="body k-${s.type}"></div>
+  <h1 tabindex="-1">${s.t}</h1><details class="learn ${open?"":"fresh"}" ${open?"":"open"}><summary>Read the explanation again</summary><div>${learnHTML(LEARN[s.t])}</div></details>${open?"":`<div class="row"><button class="btn try">Try it</button></div>`}<section class="turn" ${open?"":"hidden"}><h2 tabindex="-1">Your turn</h2><p class="lead">${s.lead}</p><div class="body k-${s.type}"></div></section>
   <footer>${i?`<a class="btn plain" href="#m${m+1}-${i}">Back</a>`:`<a class="btn plain" href="#home">Back</a>`}<button class="btn go"></button><span class="hint"></span></footer></main></div>`;
   const btn=$(".go"), hint=$(".hint");
   const ready=()=>{ btn.disabled=!stepDone(m,i); btn.textContent=i<n-1?"Continue":"Finish mission"; if(stepDone(m,i)) hint.textContent=""; };
   const api={ done(){ if(!stepDone(m,i)){ markStep(m,i); $$(".shaft a")[i].className="case now"; $$(".shaft a")[i].setAttribute("aria-label",`Step ${i+1}: ${s.t}, done`); } ready(); }, hint(t){ if(!stepDone(m,i)) hint.textContent=t; } };
-  hint.textContent="Finish the exercise to continue";
-  STEP[s.type]($(".body"), s, api, m+"_"+i);
+  const begin=()=>{ hint.textContent="Finish the exercise to continue"; STEP[s.type]($(".body"), s, api, key); };
+  if(open) begin(); else { hint.textContent="Read this first, then choose Try it";
+    $(".try").onclick=e=>{ S.data["o"+key]="1"; save(); e.target.parentNode.remove(); const d=$(".learn"); d.classList.remove("fresh"); d.open=false; $(".turn").hidden=false; begin(); const h=$(".turn h2"); focusOn(h); scrollTo(0,Math.max(0,d.getBoundingClientRect().top+scrollY-20)); }; 
+    $(".learn summary").onclick=e=>{ if($(".learn").classList.contains("fresh")) e.preventDefault(); }; }
   btn.onclick=()=>{ if(i<n-1) go(`m${m+1}-${i+2}`); else missionDone(m) ? go(`done${m+1}`) : go(stepLink(m)); };
   ready();
 }
@@ -55,7 +58,7 @@ function results(){
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f;};
   on("#crules",()=>copy(rulesText())); on("#drules",()=>save_("my-data-rules.txt",rulesText())); on("#cins",()=>copy(instructionText()));
   on("#dlib",()=>save_("my-prompts.txt",lib.map(k=>PROMPTS[k].n.toUpperCase()+"\n\n"+PROMPTS[k].s).join("\n\n----------\n\n")));
-  on("#reset",e=>{ const b=e.target; if(b.dataset.sure){ S=fresh(); save(); go("home"); } else { b.dataset.sure=1; b.textContent="Tap again to erase all progress"; } });
+  on("#reset",e=>{ const b=e.target; if(b.dataset.sure){ S=fresh(); save(); chatLog.length=0; keepChat(); go("home"); } else { b.dataset.sure=1; b.textContent="Tap again to erase all progress"; } });
 }
 
 function moveDialog(){
@@ -73,7 +76,7 @@ function route(){
   else if((x=h.match(/^done([1-7])$/))&&missionDone(x[1]-1)) finished(x[1]-1);
   else if(h==="results") results();
   else landing();
-  scrollTo(0,0); if(!first){ const e=$("h1[tabindex]"); if(e) e.focus({preventScroll:true}); } first=false;
+  if(!$(".play")) stepChanged(-1,-1); scrollTo(0,0); if(!first){ const e=$("h1[tabindex]"); if(e) e.focus({preventScroll:true}); } first=false;
 }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-move]")) moveDialog(); });
 addEventListener("hashchange",route);

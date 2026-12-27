@@ -1,0 +1,283 @@
+// What each step explains before the exercise, the words list and the prepared answers of the course guide.
+// Steps are matched by their title in content.js. [[word]] links a word to GLOSSARY.
+// q: heading, what: the idea, why: why it matters to a WRFM lead, good: what good looks like,
+// eg: an example (one text, or a weak and a strong one), hints: given one at a time by the guide.
+const LEARN = {
+"How this course works": {
+  q:"What will you do here?", what:"You follow one made-up oil field through a week of trouble. You find out which wells are short, report on them, analyse them in Excel and present them. AI does the heavy lifting and you check it.",
+  why:"By the end you have a report, a dashboard, a slide deck and a set of prompts you can reuse on your own work.",
+  good:["Every step explains the idea first, then you try it.","Stop whenever you like. Your place is saved in this browser.","You need no coding and no AI experience."],
+  hints:["Tap each of the three cards and read what it says.","The Tutor button is at the bottom right of every page. Open it once to finish this step."] },
+"How AI writes": {
+  q:"What is AI?", what:"The AI in this course is a computer program that has read a huge amount of text. You write to it in plain English and it writes back. It builds the answer by choosing a likely next word, again and again.",
+  why:"That is why it writes so smoothly, and also why it can be wrong. It aims for what sounds likely. It doesn't look up what is true in your field.",
+  good:["Give it your facts, and it works from them.","Leave the facts out, and it fills the gap with something that sounds right."],
+  eg:{t:"Example", s:"“The driller pulled out of ...”\nYou thought “hole”, because you have heard it many times. AI does the same with every word."},
+  hints:["Choose the word that would come up most often in reports, even if another could be true.","For the last one, ask yourself what AI does when it has no data. It doesn't always stop."] },
+"Your first chat with AI": {
+  q:"What is a chat?", what:"A chat is a conversation with AI. What you type is called a [[prompt]]. The AI reads it, answers, and remembers what was said earlier in the same chat.",
+  why:"Everything in this course happens in a chat. You can practise here first, with the tutor that is built into this page.",
+  good:["Write as you would to a new engineer who knows oil and gas but has never seen your field.","Give the facts it needs.","Say what kind of answer you want."],
+  eg:{no:"Why is my well producing less?", yes:"My oil well's BS&W rose from 48% to 62% in a week and FTHP fell from 240 to 210 psig. What are the two most likely causes? Answer in three short bullets."},
+  hints:["Send the vague question first. Then send the clear one and compare the two answers.","If the AI tutor is offline, the page shows prepared answers instead, so you can still finish."] },
+"What to give it": {
+  q:"What is AI good at?", what:"AI is good with words and structure: drafting, shortening, explaining and arranging. It is less reliable with facts it wasn't given. It can't be responsible for anything.",
+  why:"Knowing which jobs to hand over saves you hours. Knowing which to keep protects your people and your wells.",
+  good:["<b>Good use:</b> you supply the facts and can spot a mistake quickly.","<b>Check closely:</b> it can do the job, but a wrong number would matter.","<b>Keep it yourself:</b> someone must be accountable for the decision."],
+  eg:{t:"Example", s:"Turning your shift notes into a tidy email is a good use. Working out the oil rate needs a check. Deciding to shut the well in stays with you."},
+  hints:["Ask two things: who supplies the facts, and what happens if the answer is wrong?","If the job needs a signature or a site visit, keep it yourself."] },
+"Where it fails": {
+  q:"What is a made-up answer?", what:"Sometimes AI states something false in a confident voice. People call this a [[hallucination]]. It isn't lying. It has filled a gap with something that sounds likely.",
+  why:"One invented figure in a report to management can cost you their trust, or send a crew to the wrong job.",
+  good:["Be suspicious of exact figures with no source.","Redo any sum that matters.","Ask where it got facts about your own wells."],
+  eg:{t:"Example", s:"“Industry studies show that 74% of gas lift wells are poorly tuned.”\nWhich studies? If there is no link you can open, don't use the number."},
+  hints:["Look for one line with a source nobody can find, one with a sum, and one about a well AI has never seen.","Do the sand sum yourself: 20 lb for each 1,000 barrels, and the well makes 1,000 barrels."] },
+"What a person must decide": {
+  q:"Where is the line?", what:"AI can prepare a decision. It can list options, risks and questions. The decision itself belongs to a named person with the authority to make it.",
+  why:"AI can't see the site, smell gas or be held responsible. If something goes wrong, “the AI said so” is not an answer.",
+  good:["AI drafts, lists, explains and summarises.","A person decides anything that changes a well, a limit, a permit, an isolation or an alarm."],
+  eg:{no:"Should I restart W-04?", yes:"List what I should confirm before anyone decides to restart W-04 after a compressor trip.", l:["Hands over the decision","Keeps the decision with you"]},
+  hints:["Would the action change something in the field? Then a named person decides.","Writing about a decision is a draft. Making it is not."] },
+"Meet Claude": {
+  q:"What is Claude?", what:"Claude is an AI assistant made by a company called Anthropic. You use it in a web browser at claude.ai, or in an app on your phone or laptop. It can read Word, Excel, PowerPoint and PDF files, and make new ones for you.",
+  why:"It is your main tool for the rest of this course. Practise the moves here first, so nothing is new when you open the real one.",
+  good:["Start a new chat for each new job.","Attach the file, then write what you want.","Read the answer, ask for changes, then download."],
+  hints:["Follow the instruction above the screen. The part to tap has a ring around it.","If you lose your place, choose Start again."] },
+"Where to use Claude": {
+  q:"Which Claude should you open?", what:"It is the same assistant in three places. The browser or phone is for questions and single files. The desktop app can also work with a folder on your laptop. The add-ins sit inside Excel and PowerPoint.",
+  why:"Picking the right place saves copying and pasting. The browser is enough for this whole course.",
+  good:["<b>Browser or phone:</b> nothing to install, and the free plan works.","<b>Desktop app:</b> for many files in one folder. Folder access needs a paid plan.","<b>Inside Excel or PowerPoint:</b> for changing the file you have open. This needs a paid plan too."],
+  hints:["How many files are there, and are they already open?","One quick question or one file means browser or phone."] },
+"What to keep out": {
+  q:"What happens to what you type?", what:"Whatever you type or attach leaves your company and goes to the servers of the AI provider. Treat it like an email to someone outside.",
+  why:"Reserves, contracts, live production data and personal details can harm your company or your colleagues if they get out. You can't call them back.",
+  good:["<b>Keep out:</b> passwords, personal data, contracts, named wells with sensitive figures.","<b>Ask first:</b> internal data and procedures, even with the names removed.","<b>Fine to use:</b> anything public, general or made up."],
+  eg:{t:"A quick test", s:"Would you be comfortable if this appeared on a competitor's desk? If not, keep it out. If you aren't sure, ask first."},
+  hints:["Is it public or made up? Then it is fine. Is it about a person, a price or a password? Keep it out.","Anything internal in between goes under “Ask first”."] },
+"Find what gives you away": {
+  q:"What does anonymous mean?", what:"A file is anonymous when nothing in it shows which company, field, well or person it belongs to. Replacing the well names in the table is only the start.",
+  why:"Excel files carry more than you can see: file names, comments, hidden sheets and author names. AI can read all of it.",
+  good:["Check the file name.","Check comments and hidden sheets.","Check titles, headers and logos."],
+  eg:{t:"How to look in Excel", s:"Right-click any sheet tab and choose Unhide to see hidden sheets. Open the Review tab to see comments. File, Info, Inspect Document looks for the rest."},
+  hints:["Column headings such as FTHP don't identify anyone.","Look at the file name, a hidden sheet and a comment."] },
+"Make a file safe to share": {
+  q:"How do you remove names?", what:"You work on a copy and swap each real name for a code, such as W-03 for the real well. You keep the list of codes yourself, and turn the answer back into real names at the end.",
+  why:"You still get the full benefit of AI, because it needs the numbers and not the names.",
+  good:["Do it before you upload, in a copy.","Use Find and Replace, one name at a time.","Keep the list of codes in your own file."],
+  eg:{t:"Example", s:"Your file says a real well name. The copy you share says W-03. Only you know which is which."},
+  hints:["Think about what AI has already seen by the time you ask it to remove names.","If the codes and the real names travel together, the file isn't anonymous."] },
+"The other tools": {
+  q:"Is Claude the only one?", what:"No. Several companies make AI assistants, and they work in much the same way: you write a prompt, attach a file and get an answer.",
+  why:"Your colleagues will mention these names, and your company may already pay for one. What you learn here works in all of them.",
+  hints:["Open all four names to continue."] },
+"Your data rules card": {
+  q:"What is this card for?", what:"It is one page that says what you never share, what you ask about, and what is fine. It comes from the sorting you did earlier.",
+  why:"Under time pressure nobody rereads a policy. A short card is easier to follow.",
+  good:["Add the name of the person who can answer data questions at your company.","If your company has an AI policy, it comes before this card."],
+  hints:["Not sure who to ask? Try IT security, your data manager or your line manager.","You can save the card now and fill in the name later."] },
+"Open Claude": {
+  q:"What do you need to start?", what:"You need an account at claude.ai. The free plan is enough to begin. Claude may ask you to confirm an email address or phone number.",
+  why:"Look around now while there is no deadline. Mission 2 starts with a real prompt.",
+  good:["Use your work email only if your company allows it. Otherwise use a personal one.","Open the privacy settings before you do any work."],
+  hints:["Settings are under your name or initials, usually at the bottom left of the screen.","Can't think of a question? Try “Explain how a refrigerator works in five sentences.”"] },
+"Build a strong prompt": {
+  q:"What is a prompt?", what:"A prompt is what you type to AI: your question or instruction. AI only knows what is in it and in the files you attach, so the prompt decides how good the answer is.",
+  why:"A weak prompt gives you general text that you have to rewrite. A strong one gives you something you can use the same morning.",
+  pieces:"It has five pieces. You rarely need clever wording, only these. Here they are in one prompt about W-07:",
+  hints:["Add the pieces one at a time and read the answer after each.","Try taking Facts out again. That piece makes the biggest difference."] },
+"Fix the weak ones": {
+  q:"What makes a prompt weak?", what:"Something the AI needs is missing, so it guesses. Usually it is the reader, the facts or the source.",
+  why:"You can repair most bad answers by finding the missing piece. Asking the same thing again in stronger words doesn't help.",
+  good:["Who will read it, and how long should it be?","What does it need to know about this well?","Which file or limit should it work from?"],
+  eg:{no:"Write an email about the shutdown.", yes:"Write a 100-word email to the maintenance team about Thursday's shutdown. It runs from 06:00 to 14:00, and I need their tool list by Tuesday."},
+  hints:["Ask yourself what a new engineer would need to be told.","“Try harder” and “be accurate” give the AI no new information."] },
+"Steer the answer": {
+  q:"What if the first answer isn't right?", what:"Reply in the same chat and say what to change. AI remembers the conversation, so you don't have to repeat your facts. This is called a [[follow-up]].",
+  why:"Two short follow-ups usually beat one long prompt. This is where most of the quality comes from.",
+  good:["Say exactly what to change.","Say what must stay.","Ask for evidence when a claim surprises you."],
+  eg:{no:"Make it better.", yes:"Move the action items to the top and cut the background to one sentence."},
+  hints:["Which reply would a colleague be able to act on without asking you anything?","When a claim isn't in your data, ask what supports it."] },
+"Weak against strong": {
+  q:"How do these practice steps work?", what:"Steps like this one happen in Claude, in another tab. You copy a prompt from here, paste it into Claude, then come back and check your result.",
+  why:"Seeing the difference yourself teaches more than reading about it.",
+  good:["Choose Open Claude. It opens beside this page.","Copy the prompt here, paste it in the message box there, and press Enter.","Tick each task as you go, then answer the check."],
+  hints:["Use two separate chats, so the first answer can't influence the second.","Net oil = gross rate × (1 − BS&W). For W-07 that is 1,180 × 38%."] },
+"Read the notes": {
+  q:"Why read them yourself first?", what:"Before you give a document to AI, spend a few minutes on it. You only need a rough idea of what the answer should be.",
+  why:"If you know that four wells need follow-up and the report shows three, you will notice. If you haven't looked, you can't.",
+  good:["Look for what changed.","Look for readings that break a limit.","Separate a real problem from one that is already fixed."],
+  eg:{t:"Example", s:"“Compressor trip: three wells back by noon” is over. “Sand 28 pptb, limit is 10” still needs someone."},
+  hints:["Wells that recovered after the trip don't need follow-up.","Look for sand, rising water, low lift gas and a strange gauge."] },
+"Catch the mistakes": {
+  q:"What goes wrong in an AI report?", what:"Three kinds of mistake come up again and again: a wrong sum, a statement that contradicts your notes, and something added that nobody said.",
+  why:"The report will look finished and professional either way. Good formatting hides mistakes.",
+  good:["<b>Wrong sum:</b> redo it.","<b>Contradiction:</b> compare it with the note.","<b>Invention:</b> look for it in the note. If it isn't there, take it out."],
+  eg:{t:"Example", s:"Note: “Valve sticking, to be checked.”\nReport: “The valve has failed.”\nThe report turned a suspicion into a fact."},
+  hints:["Read each line, then find it in the field note beside it.","At 62% BS&W, is most of the liquid oil or water?"] },
+"How to check fast": {
+  q:"How much should you check?", what:"You check what matters, in the quickest way. A number needs a calculator, a fact needs the source, and a cause or a promise needs a person.",
+  why:"Reading every word again takes as long as writing it yourself. Three quick checks catch most problems.",
+  good:["<b>Numbers:</b> redo one or two.","<b>Facts:</b> search the notes with Ctrl+F.","<b>Causes, dates and promises:</b> ask the person who knows."],
+  hints:["Can a calculator settle it? Then redo the sum.","If the notes couldn't contain the answer, you need a person."] },
+"Write the real report": {
+  q:"How does Claude make a Word file?", what:"You attach your notes and ask for a Word document. Claude reads the notes, writes the report and shows a file you can download. Then you ask it to prove what it wrote.",
+  why:"This is the job you will repeat most often: rough notes in, one clean page out.",
+  good:["The most important point comes first.","A table shows well, analysis and action.","Anything unconfirmed is listed as unconfirmed."],
+  eg:{t:"The habit to keep", s:"After any report, ask: “For every number and claim, quote the line that supports it.” It takes a minute and catches inventions."},
+  hints:["If there is no Word file, reply “Give it to me as a Word document I can download.”","Net oil for W-03 is 980 × 62%, because its BS&W is 38%."] },
+"Read the envelope": {
+  q:"What is the chart showing?", what:"It is a well operating envelope: gross rate along the bottom, FTHP up the side. A healthy well sits between its min and max rate, and above critical flow (1.7 × FLP).",
+  why:"You know this better than any AI does. That makes it a good place to learn how to brief and check one.",
+  good:["<b>Too far left:</b> the rate is below the minimum.","<b>Too far right:</b> above the maximum.","<b>Too low:</b> FTHP is under 1.7 × FLP, so flow is no longer critical."],
+  eg:{t:"Example", s:"FLP 100 psig means FTHP should be at least 170 psig. A reading of 160 puts the well outside, even at a good rate."},
+  hints:["Find the red dot. Is it between the two red lines, and above the dashed green one?","A well close to a limit is still inside."],
+  answers:["W-01 is inside.","W-03 is outside. Its rate is below the minimum.","W-07 is outside. Its FTHP is below 1.7 × FLP.","W-05 is inside, but close to its max rate.","W-09 is outside. Its rate is below the minimum.","W-11 is outside on the chart, because its FTHP reads below its FLP."] },
+"Find the cause": {
+  q:"Why do this without AI?", what:"AI can list every possible cause. You narrow them down by asking which reading is out of line, and whether the readings agree with each other.",
+  why:"In the next steps Claude will suggest causes. You will judge them better if you have made up your own mind first.",
+  good:["Compare each reading with its limit or its normal value.","Ask what else should have changed if the cause were true.","Remember that a gauge can be wrong too."],
+  eg:{t:"Example", s:"If a well has really lost pressure, its oil should drop as well. If the oil is steady, suspect the gauge."},
+  hints:["Find the one line in the table that is far from its limit or design value.","Can FTHP be lower than FLP while the well is flowing?"],
+  answers:["W-03: sand is building up.","W-07: water has broken through.","W-09: lift gas is half of design.","W-11: the gauge is wrong."] },
+"Turn a request into a brief": {
+  q:"What is a brief?", what:"A brief is a prompt for a bigger job. The request you receive is usually one line. You add what AI can't know: your factors, your limits, and what a finished result looks like.",
+  why:"If you leave a rule out, AI chooses one for you. You may only find out when someone questions the numbers.",
+  good:["Attach a finished example if you have one, and say “do it the same way”.","Ask it to explain what it understood before it builds anything.","Name every factor and limit."],
+  eg:{no:"Generate low, medium and high cases.", yes:"Use the recorded test as medium. Low is 80% and high is 120%. Never go above 2,200 BLPD. First tell me how you understand the job, then wait for my yes."},
+  hints:["What would you ask if someone gave you this request with no explanation?","When AI estimates numbers, the method matters more than the look."] },
+"Question the workbook": {
+  q:"How does Claude work with Excel?", what:"You attach the workbook and ask in plain English. Claude reads every sheet and does the sums. Start by asking what it sees, before you ask what it means.",
+  why:"If it misreads one column at the start, everything after that is wrong. One simple question first protects the rest.",
+  good:["<b>First:</b> what is in this file?","<b>Then:</b> which wells break their limits, and by how much?","<b>Last:</b> which readings can't be true?"],
+  eg:{t:"Example", s:"“W-07 is underperforming” is hard to use. “W-07 made 448 bbl/d of oil against a target of 620” can be checked."},
+  hints:["Send the three prompts in the same chat, one after the other.","The shortfall is the total target minus the total net oil."] },
+"Clean messy readings": {
+  q:"What is clean data?", what:"Every row is one reading, every column has one unit, and nothing appears twice. Real readings from the field rarely arrive like that.",
+  why:"One pressure in bar among readings in psig will ruin an average. Cleaning by hand is slow and easy to get wrong.",
+  good:["Repeated rows and headers are removed.","Every unit is the same.","Gaps stay empty, and odd values are marked but not changed.","Every change is listed, so you can check it."],
+  eg:{t:"Example", s:"One row says FTHP 23.5 and the rest say about 340. The odd one is in bar, and 23.5 × 14.5 is about 341 psig."},
+  hints:["Open the Changes sheet first. It should say what was removed and why.","Twelve readings for each well should be left."] },
+"Fix an inherited formula": {
+  q:"What is a locked cell?", what:"In Excel a dollar sign locks part of a reference. In F$5 the row is locked, so every row in the column keeps looking at row 5 when the formula is copied down.",
+  why:"Workbooks get passed on for years. A wrong lock gives no error message, only wrong answers.",
+  good:["Ask AI to explain the formula in plain words, one part at a time.","State the rule it should follow.","Ask which rows break that rule."],
+  eg:{t:"Example", s:"=E7<1.7*F$5 compares W-03, in row 7, with the FLP of W-01, in row 5.\n=E7<1.7*F7 compares it with its own."},
+  hints:["Compare the row numbers in the formula with the row it sits in.","After the fix, W-06 and W-09 should no longer show Low FTHP."] },
+"Check it against the request": {
+  q:"Did you get what you asked for?", what:"AI can do a tidy job on a slightly different task. The file opens, the formulas work, and the thing you wanted isn't there.",
+  why:"This happens most in long chats, where AI follows the pattern of earlier work and loses your actual request. It rarely tells you by itself.",
+  good:["Go back to your first message and read it again.","Compare the result with it, one point at a time.","Ask Claude directly: “Have you done everything I asked for?”"],
+  eg:{t:"Example", s:"You asked for a table by well and by month. You got a neat table by well. Nothing in it is wrong, and it still isn't what you asked for."},
+  hints:["Read the request in the first question twice. What range did it ask for?","The best reply points Claude back to the original request."] },
+"Generate the rate cases": {
+  q:"What are low, medium and high cases?", what:"They show what the wells might do if things go worse or better than the test. Medium is what you measured. Low and high come from factors you choose.",
+  why:"Planners need a range, not one number. The range is only useful if everyone can see how it was made.",
+  good:["Medium matches the recorded test exactly.","The factors sit on their own sheet, where you can change them.","Everything generated is labelled as an estimate."],
+  eg:{t:"Example", s:"Test: 1,000 BLPD. Low is 80%, so 800. High is 120%, so 1,200. If the limit is 1,100, high stops at 1,100."},
+  hints:["If Claude stops after explaining its method, reply “Go ahead”.","The wells that hit the limit are the ones above 1,833 BLPD on test, because 1,833 × 1.2 = 2,200.","A few points marked “Partly” are normal. No bean gives exactly 0 BLPD, for example, so that one doesn't matter."] },
+"Build the dashboard": {
+  q:"What is a dashboard?", what:"It is one sheet that shows the state of your wells at a glance. You pick a well, and the numbers and the chart change to match.",
+  why:"Built once with live formulas, it takes next week's numbers without extra work.",
+  good:["Every number is a formula that points to the data sheets.","Problems stand out without reading.","You have tested it by changing one number."],
+  eg:{no:"The status cell holds the typed word “Outside”.", yes:"The status cell holds a formula that compares FTHP with 1.7 × FLP.", l:["Looks right today","Stays right next week"]},
+  hints:["This takes Claude several minutes. You can leave the page open and come back.","For W-07, 1.7 × FLP lies between 210 and 230 psig. That is why the status should change."] },
+"Put the story in order": {
+  q:"What makes a deck work?", what:"Management wants the answer first, then the proof, then what you need from them. That is often the reverse of how you did the work.",
+  why:"If the meeting stops after two slides, they should already know the point.",
+  good:["Start with the finding.","Show how big it is.","Give the cause, then deal with the obvious objection.","End with the decision you need."],
+  hints:["Which slide would you show if you had only one minute?","The request for approvals comes last."] },
+"Write headlines that say something": {
+  q:"What should a headline do?", what:"It states the finding in one sentence. Someone who reads only the headlines should be able to follow the whole story.",
+  why:"Busy managers read the top line and look at the picture. A label such as “Overview” wastes that line.",
+  good:["It has a verb.","It names the well or the number.","The chart below it proves it."],
+  eg:{no:"Compressor Status", yes:"One compressor trip cost us two days of gas lift"},
+  hints:["Which headline still makes sense without the slide?","Look for the one with a number or an action."] },
+"Face the questions": {
+  q:"How do you prepare for questions?", what:"You decide in advance what you know, what you don't, and what you will find out. AI can play the difficult manager so you can practise.",
+  why:"One promise that the data can't support will be remembered longer than the whole deck.",
+  good:["Say what the number means and where it stops.","Say what happens next, and when.","Take responsibility for the figure. AI is only the tool."],
+  eg:{no:"The well should be fine by next month.", yes:"The retest is on Friday. I'll send you the estimate on Monday."},
+  hints:["Avoid answers that promise something nobody has measured.","The best answer gives one fact and one next step."] },
+"Make the deck": {
+  q:"How does Claude make slides?", what:"You attach the report and the dashboard, and tell Claude the story in order. It gives you a PowerPoint file that you can edit like any other.",
+  why:"It does the first 80% in minutes. Your time goes into the judgement and the finish.",
+  good:["Each headline is a finding.","Charts are real charts you can edit.","The speaker notes show where each number comes from."],
+  eg:{t:"Then turn it around", s:"The second prompt makes Claude attack the deck as a sceptical manager would. It is better to hear the hard questions from Claude first."},
+  hints:["If your own files aren't ready, use the two example files.","To test a chart, right-click it in PowerPoint and look for Edit Data."] },
+"Before you take out your phone": {
+  q:"Is it safe to use your phone here?", what:"Two rules come before any AI: site safety, then company data. An ordinary phone may not be allowed near a wellhead, and a photo can show more than you meant.",
+  why:"No report is worth an ignition source in a hazardous area.",
+  good:["Follow the site rules on phones, every time.","Photograph only the sheet.","Wait until you are in a safe area with signal."],
+  hints:["Site rules win over convenience.","Check what else is in the frame."] },
+"Photo and voice to report": {
+  q:"Can AI read handwriting?", what:"Yes, often well. You send a photo and it types out the table. You can also speak, and the phone turns your words into text.",
+  why:"You can finish a shift report before you leave the location, with no retyping at night.",
+  good:["Unclear digits are marked with a question mark, not guessed.","You compare the table with the sheet, row by row.","Ideas and decisions are kept apart."],
+  eg:{no:"W-05 will be beaned back.", yes:"Beaning back W-05 was suggested. Not decided yet.", l:["Turns an idea into an order","Keeps it as an idea"]},
+  hints:["If the microphone doesn't work, type or paste the voice note instead.","Look closely at the FTHP column. One last digit is smudged."] },
+"Write your instructions": {
+  q:"What are instructions?", what:"They are a standing brief. You write once how you like to work, and Claude follows it in every chat where you use it.",
+  why:"You stop repeating yourself, and your safety rules are there even on a busy day.",
+  good:["Who you are and who reads your work.","How long and in what tone.","What it must always do, and must never do."],
+  eg:{no:"Be helpful and professional.", yes:"Show the sum behind every number. Never tell anyone to shut in a well."},
+  hints:["Choose what you would want on a normal week. You can change it later.","The box at the bottom changes as you choose."] },
+"Set it up and test it": {
+  q:"What is a Project?", what:"A [[Project]] is a folder in Claude that keeps your instructions and files together. Every chat you start inside it already knows them.",
+  why:"Next month you open the Project, attach the new workbook and send one line. The set-up is already done.",
+  good:["One Project for each kind of regular work.","Instructions in the Project, new data in the chat.","Test it on data where you know the answer."],
+  eg:{t:"Example", s:"Project: Weekly well review.\nInside: your instructions and last week's workbook.\nEach Monday: a new chat, the new file, one prompt."},
+  hints:["Start the chat from inside the Project. A chat started elsewhere doesn't know your instructions.","One well beats its oil target and still breaks two limits."] }
+};
+
+// Words the guide can explain. First entry in each list is the word itself.
+const GLOSSARY = [
+  ["AI, artificial intelligence","A computer program that can write, summarise, calculate and answer questions in plain language."],
+  ["AI model, model, language model","The engine inside an AI assistant. Claude has several. The one it chooses for you is fine for this course."],
+  ["Claude, Anthropic","The AI assistant you use in this course, made by a company called Anthropic. Open it at claude.ai."],
+  ["Prompt","What you type to AI: a question or an instruction."],
+  ["Chat, conversation","One conversation with AI. It remembers what was said in that chat, and a new chat starts fresh."],
+  ["Follow-up","Another message in the same chat, to change or question the last answer."],
+  ["Hallucination, made-up answer, invented","A false statement that AI makes with confidence, because it sounds likely. Check exact figures, sources and anything about your own wells."],
+  ["Attach, upload, attachment","To add a file to your message, so AI can read it. In Claude, use the + button."],
+  ["Project","A folder in Claude that keeps your instructions and files. Every chat inside it knows them."],
+  ["Instructions","A standing brief that tells Claude how you like to work. You write it once."],
+  ["Artifact","Something Claude makes that opens beside the chat, such as a document or a chart."],
+  ["Free plan, usage limit, limit reached","The free plan allows a limited amount of use. When you reach it, Claude tells you when you can go on."],
+  ["Anonymous, anonymise, remove names","Taking out everything that shows which company, field, well or person the data belongs to."],
+  ["Groq","The company whose computers run the AI tutor in this course. What you type to the AI tutor goes there."],
+  ["Estimate, generated data","A number worked out from factors or a method. It was not measured, and it must be labelled."],
+  ["Dashboard","One sheet that shows the state of your wells at a glance."],
+  ["FTHP, flowing tubing head pressure","Flowing tubing head pressure: the pressure at the wellhead while the well flows. In this course, in psig."],
+  ["FLP, flowline pressure","Flowline pressure: the pressure downstream of the bean."],
+  ["Critical flow","When FTHP is at least 1.7 times FLP. Then changes in the flowline don't affect the well."],
+  ["BS&W, water cut","Basic sediment and water: the share of the liquid that isn't oil. Net oil = gross rate × (1 − BS&W)."],
+  ["Net oil","Gross rate × (1 − BS&W). For 1,180 bbl/d at 62% BS&W, that is 448 bbl/d."],
+  ["Bean, choke","The restriction that controls the rate of a well. 32/64 means 32 sixty-fourths of an inch. Beaning up means opening it."],
+  ["pptb","Pounds of sand per thousand barrels of liquid. The limit for the wells in this course is 10."],
+  ["BLPD POT, GAS POT, potential","The rate a well could make in a full 24 hours at that bean: liquid in barrels a day, gas in MMscf/d."],
+  ["Envelope, operating envelope","The area where a well can work safely and steadily: between its min and max rate, and above critical flow."],
+  ["Lift gas, gas lift","Gas injected into a well to help lift the liquid."]
+];
+
+// Common questions. First entry holds words that should find the answer.
+const FAQ = [
+  ["attach upload add file send workbook document","How do I attach a file in Claude?","Tap the <b>+</b> button beside the message box and choose the option to add files. Pick the file you downloaded from this course. Wait until its name appears in the box, then send your prompt."],
+  ["download save file word excel powerpoint get open","How do I get the file Claude made?","It appears as a card in the answer. Choose Download on the card, or open it and look for the download button. On a laptop it goes to your Downloads folder."],
+  ["no file missing word excel didn't give did not create make text only","Claude answered but gave me no file.","Reply: “Please give me that as an Excel file I can download.” Say Word or PowerPoint if you need those. If it says it can't, open Settings and look for the option that lets Claude create files."],
+  ["paste copy prompt how send use","How do I use a prompt from this course?","Choose Copy beside the prompt. Go to Claude, click in the message box, paste with Ctrl+V (Cmd+V on a Mac), and press Enter."],
+  ["new chat start fresh","When should I start a new chat?","For each new job. Stay in the same chat when you want to change or question the last answer."],
+  ["limit reached usage free wait paid upgrade run out","Claude says I have reached my limit.","The free plan resets after a few hours, and Claude tells you when. You can also use the finished example file on the practice page and carry on."],
+  ["pay cost price subscription plan free money","Do I have to pay?","No. This course is free, and Claude's free plan is enough to begin. A paid plan helps if you keep reaching the limit in missions 4 and 5."],
+  ["different answer not same number mismatch wrong result expected","Claude's answer is different from the course.","The wording always differs. The numbers should match. If a number is off, ask: “Show me the sum for each well.” The check at the bottom of the page tells you what to expect."],
+  ["sign in login account create email password claude.ai","I can't sign in to Claude.","Go to claude.ai and choose to continue with your email or a Google account. Look for the confirmation email, also in spam. If your company blocks the site, use your own device and only the made-up files from this course."],
+  ["slow long thinking stuck waiting minutes nothing happens","Claude is taking a long time.","Building a workbook or a deck can take several minutes. Leave the page open. If nothing moves for ten minutes, refresh the page and look for the answer in your chat."],
+  ["progress lost save saved come back later stop continue","Is my progress saved?","Yes, in this browser on this device. Close the page and come back when you like. It is lost if you clear your browser data or use a private window."],
+  ["move phone laptop other device continue code","How do I continue on my phone?","Choose “Move to another device” on the course outline. Copy the code, send it to yourself, open the course on the phone and paste it in the same place."],
+  ["which device laptop phone tablet","Do I need a laptop?","Use a laptop for missions 3 to 5, because you work in Word, Excel and PowerPoint. Do mission 6 on your phone. The rest works on both."],
+  ["skip step locked open mission order","Can I skip ahead?","Missions 2 to 7 open when mission 1 is done, because it holds the safety and data rules. After that you can go in any order. The numbers build on each other, so the given order is easiest."],
+  ["real data company well own work confidential share policy","Can I use my own well data?","Not in this course. Use the made-up files here. At work, follow your company's policy and your data rules card first."],
+  ["privacy train training chats private settings safe","Does Claude learn from my chats?","You choose. In Claude, open Settings, find the privacy page, and decide whether your chats may be used to train AI. Company accounts can have their own rules."],
+  ["button moved can't find different screen look changed menu","My screen looks different from the picture.","Claude changes its buttons and menus from time to time. Look for a similar word or icon, or ask Claude itself: “Where do I find Projects?”"],
+  ["help stuck who ask question tutor","What is the difference between the two tutors?","The course guide gives answers written in advance. It works at any time and always says the same thing. The AI tutor answers questions in your own words, but it can be wrong."],
+  ["time long minutes left finish","How long does the course take?","The course outline shows the minutes for each mission and what is left. It is planned as four sittings."]
+];

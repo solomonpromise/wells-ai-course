@@ -1,6 +1,6 @@
 # Put AI to work on your wells
 
-A self-paced course that teaches AI to a busy Well, Reservoir and Facilities Management lead. Seven missions, about three and a half hours in total. It runs in the browser on a phone or a laptop.
+A self-paced course that teaches AI to a busy Well, Reservoir and Facilities Management lead. Seven missions, about four hours in total. It runs in the browser on a phone or a laptop.
 
 All well data in this course is made up.
 
@@ -22,7 +22,10 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 | To change | Edit |
 | --- | --- |
-| Any text, prompt or time | `js/content.js` |
+| Any exercise, prompt or time | `js/content.js` |
+| The explanations, hints, words and common questions | `js/guide.js` |
+| The practice copy of Claude's screen | `js/claude-screen.js` |
+| The Tutor panel | `js/tutor.js` |
 | The well data in the exercises | `js/wells.js` |
 | How an exercise works | `js/steps.js` |
 | The look | `css/style.css` and `js/art.js` |
@@ -30,9 +33,25 @@ Open `index.html` in a browser. There is nothing to install or build.
 
 The numbers in `js/wells.js`, `js/content.js` and `files/` must match. If you change a well, change all three.
 
+## Tutors
+
+The **Tutor** button opens two helpers:
+
+- **Course guide.** Prepared explanations, hints and answers. No AI, so it always works.
+- **AI tutor.** A chat that runs on a free AI model at Groq. When it can't be reached, the course guide answers instead.
+
+A page on GitHub can't keep an API key secret, so the key sits in a small free helper on Cloudflare, in `worker/`. To set it up:
+
+1. Create a free key at https://console.groq.com/keys.
+2. Open https://deploy.workers.cloudflare.com/?url=https://github.com/solomonpromise/wells-ai-course/tree/main/worker, sign in to Cloudflare, and paste the key where it asks for `GROQ_API_KEY`.
+3. Copy the address it gives you (it ends in `workers.dev`) into `TUTOR_URL` in `js/tutor-config.js`, then push.
+
+Never put the key in this repository. The helper only answers the address in `ALLOWED_ORIGINS` in `worker/wrangler.jsonc`, so change that if the course moves. Groq's free plan has daily limits, and models are replaced from time to time. If the tutor stops answering, check the model names in the same file against https://console.groq.com/docs/models.
+
 ## Good to know
 
 - Progress is saved in the learner's browser. "Move to another device" gives a code that carries it over.
-- The course has no live AI inside it. Exercises use answers written in advance and say so. The real practice is in Claude, with the sample files.
+- Apart from the AI tutor, exercises use answers written in advance and say so. The real practice is in Claude, with the sample files.
+- Each step explains the idea first. A step title in `js/content.js` must match its title in `js/guide.js`.
 - Claude's plans and button names change. Check missions 1, 6 and 7 from time to time.
 - Fonts are Hanken Grotesk and Rokkitt, under the licences in `fonts/`.

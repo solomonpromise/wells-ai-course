@@ -20,7 +20,7 @@ const STEP = {
   // Goes through a list of single-choice rounds
   rounds(el, n, draw, end, api){
     let i=0;
-    const go = () => { draw(i, ()=>{ const b=document.createElement("button"); b.className="btn next"; b.textContent = i<n-1 ? "Next" : "Finish"; el.append(b); focusOn(b); reveal(b); b.onclick=()=>{ i++; if(i<n) go(); else { el.innerHTML=`<p class="result">${end()}</p>`; api.done(); reveal(el); } }; }); };
+    const go = () => { CUR.round=i; draw(i, ()=>{ const b=document.createElement("button"); b.className="btn next"; b.textContent = i<n-1 ? "Next" : "Finish"; el.append(b); focusOn(b); reveal(b); b.onclick=()=>{ i++; if(i<n) go(); else { el.innerHTML=`<p class="result">${end()}</p>`; api.done(); reveal(el); } }; }); };
     go();
   },
   predict(el, s, api){
@@ -45,7 +45,7 @@ const STEP = {
     let hit=0;
     STEP.rounds(el, s.rounds.length, (i,next)=>{
       const r=s.rounds[i];
-      el.innerHTML=`<div class="card"><p class="count">${i+1} of ${s.rounds.length}</p><p class="big">${r.q}</p></div><div class="choices">${r.o.map((o,j)=>`<button class="choice" data-j="${j}">${o[0]}<span class="why" hidden></span></button>`).join("")}</div>`;
+      el.innerHTML=`<div class="card"><p class="count">${i+1} of ${s.rounds.length}</p>${r.ctx?`<div class="ctx">${r.ctx.map(c=>`<p><b>${c[0]}</b>${c[1]}</p>`).join("")}</div>`:""}<p class="big">${r.q}</p></div><div class="choices">${r.o.map((o,j)=>`<button class="choice" data-j="${j}">${o[0]}<span class="why" hidden></span></button>`).join("")}</div>`;
       $$(".choice",el).forEach((b,k)=>b.onclick=()=>{ if(r.o[k][1]) hit++; $$(".choice",el).forEach((x,j)=>{ x.disabled=true; if(r.o[j][1]||j===k){ x.classList.add(r.o[j][1]?"good":"bad"); const w=$(".why",x); w.hidden=false; w.textContent=r.o[j][2]; } }); next(); });
     }, ()=>`${hit} of ${s.rounds.length} on the first try.`, api);
   },
@@ -59,11 +59,20 @@ const STEP = {
     btn.onclick=()=>{ checked=true; draw(); btn.hidden=true; const n=s.lines.filter((l,i)=>l[1]&&flags.has(i)).length; st.innerHTML=`<b>You caught ${n} of ${bad}.</b> ${s.done}`; api.done(); };
     draw();
   },
-  tour(el, s, api){
-    const parts=[["Projects","A folder that remembers your instructions and files. You will set one up in mission 7."],["New chat","Each chat starts fresh. Use a new one for each new job."],["Chat box","Type here as you would to a colleague. Full sentences work best."],["Attach","Add Word, Excel, PowerPoint or PDF files. Claude reads them and can give new ones back."],["Answer","A draft for you to check. You can ask for changes as often as you like."]], seen=new Set();
-    el.innerHTML=`<div class="window"><div class="side"><button data-i="1">New chat</button><button data-i="0">Projects</button></div><div class="main"><button class="ans" data-i="4"><span>Here is a first draft of the report. Two figures need checking.</span></button><div class="type"><button data-i="3" aria-label="Attach a file">+</button><button data-i="2">Ask Claude anything</button></div></div></div><p class="result" role="status">Tap a part of the screen. This is a simple sketch, so the real one looks a little different.</p>`;
-    $$("[data-i]",el).forEach(b=>b.onclick=()=>{ const p=parts[b.dataset.i]; seen.add(p[0]); b.classList.add("seen"); $$(".now",el).forEach(x=>x.classList.remove("now")); b.classList.add("now"); $(".result",el).innerHTML=`<b>${p[0]}.</b> ${p[1]}`; if(seen.size===5) api.done(); });
+  start(el, s, api){
+    const seen=new Set(); let opened=false;
+    const test=()=>{ if(seen.size===s.cards.length&&opened) api.done(); else api.hint(seen.size<s.cards.length?"Open each card to continue":"Open the Tutor at the bottom right to continue"); };
+    el.innerHTML=`<div class="tools">${s.cards.map((t,i)=>`<div><button aria-expanded="false" data-i="${i}">${t[0]}</button><p hidden>${t[1]}</p></div>`).join("")}</div>`;
+    $$("[data-i]",el).forEach(b=>b.onclick=()=>{ const p=b.nextElementSibling; p.hidden=!p.hidden; b.setAttribute("aria-expanded",!p.hidden); seen.add(b.dataset.i); test(); });
+    document.addEventListener("tutor-open",()=>{ if(el.isConnected){ opened=true; test(); } }); test();
   },
+  chat(el, s, api){
+    const sent=new Set(), prepared=Object.fromEntries(s.sends.map(x=>[x[1],x[2]]));
+    el.innerHTML=`<div class="first"></div><p class="result" role="status" hidden></p>`;
+    chatBox($(".first",el),{chips:s.sends.map(x=>[x[0],x[1]]),prepared,onAnswer:t=>{ sent.add(t); const n=s.sends.filter(x=>sent.has(x[1])).length; if(n===s.sends.length){ const r=$(".result",el); if(r.hidden){ r.hidden=false; r.textContent=s.end; } api.done(); } else api.hint(n?"Now send the other question":"Send both questions to continue"); }});
+    api.hint("Send both questions to continue");
+  },
+  tour(el, s, api){ claudeScreen(el, ()=>api.done()); },
   tools(el, s, api){
     const seen=new Set();
     el.innerHTML=`<div class="tools">${s.items.map((t,i)=>`<div><button aria-expanded="false" data-i="${i}">${t[0]}</button><p hidden>${t[1]} ${t[2]}</p></div>`).join("")}</div><p class="result" hidden>${s.end}</p>`;
