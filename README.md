@@ -54,4 +54,5 @@ Never put the key in this repository. The helper only answers the address in `AL
 - Apart from the AI tutor, exercises use answers written in advance and say so. The real practice is in Claude, with the sample files.
 - Each step explains the idea first. A step title in `js/content.js` must match its title in `js/guide.js`.
 - Claude's plans and button names change. Check missions 1, 6 and 7 from time to time.
+- After a change, raise the number after `?v=` in `index.html`, so browsers don't keep an old copy.
 - Fonts are Hanken Grotesk and Rokkitt, under the licences in `fonts/`.
