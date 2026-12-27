@@ -41,7 +41,7 @@ const LEARN = {
 "Meet Claude": {
   q:"What is Claude?", what:"Claude is an AI assistant made by a company called Anthropic. You use it in a web browser at claude.ai, or in an app on your phone or laptop. It can read Word, Excel, PowerPoint and PDF files, and make new ones for you.",
   why:"It is your main tool for the rest of this course. Practise the moves here first, so nothing is new when you open the real one.",
-  good:["Stay on the speech bubble side at the top left. The code side is for programmers.","Choose New for each new job.","Attach the file, then write what you want.","Read the answer, ask for changes, then download."],
+  good:["Stay on the speech bubble side. The code side is for programmers. On a phone these are tabs at the bottom.","Start a new chat for each new job: New on a laptop, the pencil in the menu on a phone.","Attach the file, then write what you want.","Read the answer, ask for changes, then download."],
   hints:["Follow the instruction above the screen. The part to tap has a ring around it.","If you lose your place, choose Start again."] },
 "Where to use Claude": {
   q:"Which Claude should you open?", what:"It is the same assistant in three places. The browser or phone is for questions and single files. The desktop app can also work with a folder on your laptop. The add-ins sit inside Excel and PowerPoint.",
@@ -212,7 +212,7 @@ const LEARN = {
 "Photo and voice to report": {
   q:"Can AI read handwriting?", what:"Yes, often well. You send a photo and it types out the table. You can also speak, and the phone turns your words into text.",
   why:"You can finish a shift report before you leave the location, with no retyping at night.",
-  good:["Unclear digits are marked with a question mark, not guessed.","You compare the table with the sheet, row by row.","Ideas and decisions are kept apart."],
+  good:["The <b>+</b> adds the photo. The <b>microphone</b> types what you say. The <b>sound wave</b> beside it starts a spoken conversation, which you don't need here.","Unclear digits are marked with a question mark, not guessed.","You compare the table with the sheet, row by row.","Ideas and decisions are kept apart."],
   eg:{no:"W-05 will be beaned back.", yes:"Beaning back W-05 was suggested. Not decided yet.", l:["Turns an idea into an order","Keeps it as an idea"]},
   hints:["If the microphone doesn't work, type or paste the voice note instead.","Look closely at the FTHP column. One last digit is smudged."] },
 "Write your instructions": {
@@ -265,7 +265,7 @@ const FAQ = [
   ["download save file word excel powerpoint get open","How do I get the file Claude made?","It appears as a card in the answer. Choose Download on the card, or open it and look for the download button. You can find it again later under Your library. On a laptop it goes to your Downloads folder."],
   ["no file missing word excel didn't give did not create make text only","Claude answered but gave me no file.","Reply: “Please give me that as an Excel file I can download.” Say Word or PowerPoint if you need those. If it says it can't, open Settings and look for the option that lets Claude create files."],
   ["paste copy prompt how send use","How do I use a prompt from this course?","Choose Copy beside the prompt. Go to Claude, click in the message box, paste with Ctrl+V (Cmd+V on a Mac), and press Enter."],
-  ["new chat start fresh","When should I start a new chat?","For each new job. Choose <b>+ New</b> at the top left. Stay in the same chat when you want to change or question the last answer."],
+  ["new chat start fresh","When should I start a new chat?","For each new job. On a laptop, choose <b>+ New</b> at the top left. On a phone, tap the two lines at the top left, then the pencil. Stay in the same chat when you want to change or question the last answer."],
   ["limit reached usage free wait paid upgrade run out","Claude says I have reached my limit.","The free plan resets after a few hours, and Claude tells you when. You can also use the finished example file on the practice page and carry on."],
   ["pay cost price subscription plan free money","Do I have to pay?","No. This course is free, and Claude's free plan is enough to begin. A paid plan helps if you keep reaching the limit in missions 4 and 5."],
   ["different answer not same number mismatch wrong result expected","Claude's answer is different from the course.","The wording always differs. The numbers should match. If a number is off, ask: “Show me the sum for each well.” The check at the bottom of the page tells you what to expect."],
