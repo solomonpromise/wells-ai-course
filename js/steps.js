@@ -143,11 +143,18 @@ const STEP = {
   },
   instruct(el, s, api){
     const Q=[["reader","Who reads your work?",["Senior management","My asset team","Both"]],["len","How long should answers be?",["Half a page","One page","Short bullets"]],["tone","What tone do you want?",["Direct and plain","Formal","Warm and brief"]]];
+    STEP.brief(el, api, Q, "extra", ["Anything else it should always do?","For example, always give rates in bbl/d"], "Your instructions", instructionText, "Save my instructions");
+  },
+  skillbrief(el, s, api){
+    const Q=[["sfirst","What do you look at first?",["Wells outside their limits","Wells below their oil target","What changed since last week"]],["slook","What should the result look like?",["A short table and three actions","One page in Word","Five short bullets"]],["sodd","What about readings that look wrong?",["Put them at the top","List them at the end"]]];
+    STEP.brief(el, api, Q, "sextra", ["Anything else about how you do it?","For example, gas lift wells last"], "Your message to Claude", skillText, "Save my message");
+  },
+  brief(el, api, Q, extra, ask, title, text, label){                 // a few choices that build one text
     Q.forEach(([k,,o])=>{ if(!o.includes(S.data[k])) S.data[k]=o[0]; });
-    el.innerHTML=`${Q.map(([k,q,o])=>`<fieldset><legend>${q}</legend>${o.map(x=>`<label><input type="radio" name="${k}" value="${x}" ${S.data[k]===x?"checked":""}><span>${x}</span></label>`).join("")}</fieldset>`).join("")}<div class="field"><label for="extra">Anything else it should always do?</label><input id="extra" maxlength="200" placeholder="For example, always give rates in bbl/d" value="${esc(S.data.extra||"")}"></div><div class="prompt"><div><h3>Your instructions</h3></div><p id="ins"></p></div><button class="btn" id="keep">Save my instructions</button>`;
-    const up=()=>$("#ins").textContent=instructionText(); up(); save();
-    $$("input[type=radio]",el).forEach(r=>r.onchange=()=>{S.data[r.name]=r.value;save();up();}); $("#extra").oninput=e=>{S.data.extra=e.target.value;save();up();};
-    $("#keep").onclick=()=>{toast("Instructions saved to your results");api.done();};
+    el.innerHTML=`${Q.map(([k,q,o])=>`<fieldset><legend>${q}</legend>${o.map(x=>`<label><input type="radio" name="${k}" value="${x}" ${S.data[k]===x?"checked":""}><span>${x}</span></label>`).join("")}</fieldset>`).join("")}<div class="field"><label for="extra">${ask[0]}</label><input id="extra" maxlength="200" placeholder="${ask[1]}" value="${esc(S.data[extra]||"")}"></div><div class="prompt"><div><h3>${title}</h3></div><p id="ins"></p></div><button class="btn" id="keep">${label}</button>`;
+    const up=()=>$("#ins").textContent=text(); up(); save();
+    $$("input[type=radio]",el).forEach(r=>r.onchange=()=>{S.data[r.name]=r.value;save();up();}); $("#extra").oninput=e=>{S.data[extra]=e.target.value;save();up();};
+    $("#keep").onclick=()=>{toast("Saved to your results");api.done();};
   },
   lab(el, s, api, key){
     const ticks=new Set((S.data["t"+key]||"").split(",").filter(Boolean)), right=new Set(); let answered=0; const need=(s.ask||[]).length;
@@ -171,5 +178,20 @@ const STEP = {
   }
 };
 const rulesText = () => { const s=MISSIONS[0].steps.find(x=>x.t==="What to keep out"); return "MY DATA RULES FOR AI\nCompany policy always comes first.\n\n"+s.buckets.map((b,j)=>b+"\n"+s.items.filter(x=>x[1]===j).map(x=>"- "+x[0]).join("\n")).join("\n\n")+"\n\nA person always decides\n- Shutting in or restarting a well\n- Bean changes and rate limits\n- Permits, isolations and alarms\n\nWho I ask: "+(S.data.who||"(add a name)")+"\n"; };
+const skillText = () => { const d=S.data, first={"Wells below their oil target":"the wells below their oil target, largest gap first","What changed since last week":"what has changed since the last test of each well"}[d.sfirst]||"the wells outside their limits, with the limit, the reading and the difference", look={"One page in Word":"a one-page Word document with one table","Five short bullets":"five short bullets, no table"}[d.slook]||"a short table, then the three most important actions";
+  return `Create a skill called weekly-well-review. It should do my weekly well review the way I do it, whenever I attach a well workbook and ask for my review.
+
+How I do it:
+1. Read the Well tests and Limits sheets. If something is missing, tell me before you go on.
+2. Compare each well with its own limits: gross rate between min and max, sand at or below max, FTHP at least 1.7 x FLP. Call each well Inside or Outside.
+3. Net oil = gross rate x (1 - BS&W). Work out the gap to the oil target.
+4. Start with ${first}.
+5. Readings that can't be true, such as FTHP below FLP in a flowing well: ${d.sodd==="List them at the end"?"list them at the end":"put them at the top"} and ask for a gauge check.${d.sextra?.trim()?`\n6. ${d.sextra.trim()}`:""}
+
+The result should be ${look}. Show the sum behind any number I might present.
+
+Never guess a cause. Never tell anyone to shut in, restart or bean a well. Say what a person should check or decide.
+
+Ask me up to three questions if something is unclear. Then give me the skill so I can save it.`; };
 const instructionText = () => { const d=S.data, who={"Senior management":"senior management","My asset team":"my asset team","Both":"senior management and my asset team"}[d.reader]||"senior management", len={"Half a page":"Keep answers to half a page unless I ask for more.","One page":"Keep answers to one page unless I ask for more.","Short bullets":"Answer in short bullet points."}[d.len]||"Keep answers to half a page unless I ask for more.", tone={"Direct and plain":"Write in a direct, plain style.","Formal":"Write in a formal style.","Warm and brief":"Write in a warm, brief style."}[d.tone]||"Write in a direct, plain style.";
   return `I lead Well, Reservoir and Facilities Management for an oil field. You help me review wells, write reports and prepare slides for ${who}.\n\n${tone} ${len} Put the main point first.\n\nWhen you work with well data:\n- Compare each well with its own limits, and call it Inside or Outside.\n- Net oil = gross rate x (1 - BS&W). Show the sum behind any number I might present.\n- If FTHP is below FLP in a flowing well, tell me to check the gauge first.\n- Keep facts from my files apart from your own suggestions.\n- Say what you don't know. Never guess a cause, a date or a source.\n- Never tell anyone to shut in, restart or bean a well. Lay out the options and name who should decide.\n- Label anything you generate as an estimate, never as measured data.${d.extra?.trim()?`\n- ${d.extra.trim()}`:""}\n\nIf I share something that looks confidential, warn me before you continue.`; };

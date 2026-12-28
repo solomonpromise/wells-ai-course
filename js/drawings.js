@@ -1,0 +1,44 @@
+// Small oilfield drawings for the explanations. One per idea, on a 200 x 150 sheet. #d9412f is red, #a9dcec is sky.
+const R_='fill="#d9412f"', S_='fill="#a9dcec"', K_='fill="#1d1712"', N_='fill="none"', thin='stroke-width="3"';
+const wheel = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" ${R_}/><circle cx="${x}" cy="${y}" r="${r*.62}"/><path d="M${x-r} ${y}h${2*r}M${x} ${y-r}v${2*r}"/><circle cx="${x}" cy="${y}" r="5" ${K_}/>`;
+const paper = (x,y,w,h) => `<path d="M${x} ${y}h${w-20}l20 20v${h-20}h-${w}z"/><path d="M${x+w-20} ${y}v20h20" ${thin}/>`;
+const lines = (x,y,w,n,g=14) => `<path ${thin} d="${Array.from({length:n},(_,i)=>`M${x} ${y+i*g}h${i===n-1?w*.6:w}`).join("")}"/>`;
+const DRAW = {
+  rig:`<path d="M72 118 90 14h20l18 104z"/><path ${thin} d="M77 90h46M82 62h36M87 36h26M77 90l36-28M123 90 82 62M118 62 87 36M82 62l31-26"/><path d="M100 14v104"/><path ${R_} d="M82 6h36v12H82zM88 70h24v20H88z"/><path ${K_} d="M44 118h112v10H44z"/><path d="M54 128v18M146 128v18"/><path ${S_} d="M130 92h30v26h-30z"/>`,
+  next:`<path d="M12 24h176v62H76l-22 24V86H12z"/><path ${thin} d="M28 44h40M78 44h30M118 44h22M28 64h24M62 64h36"/><path ${R_} d="M110 54h62v20h-62z"/><path ${S_} d="M108 112h32v22h-32z"/><path d="M148 112h32v22h-32z"/>`,
+  chat:`<path d="M10 14h120v56H54L34 90V70H10z"/>${lines(26,32,86,2)}<path ${S_} d="M70 78h120v46h-20v18l-22-18H70z"/>${lines(86,94,84,2)}`,
+  junction:`<path d="M8 60h64V14h32v46h88v32h-88v46H72V92H8z"/><path ${K_} d="M4 54h12v44H4zM184 54h12v44h-12zM66 8h44v12H66zM66 132h44v12H66z"/>${wheel(88,76,24)}`,
+  gauge:`<path ${K_} d="M90 122h20v24H90z"/><circle cx="100" cy="68" r="58"/><path ${R_} d="M100 68 141 27a58 58 0 0 1 17 41z"/><path ${thin} d="M50 68h12M65 33l8 8M100 18v12M65 103l8-8"/><path d="M100 68 134 52" stroke-width="7"/><circle cx="100" cy="68" r="8" ${K_}/>`,
+  badgauge:`<path ${K_} d="M90 122h20v24H90z"/><circle cx="100" cy="68" r="58"/><path ${thin} d="M50 68h12M65 33l8 8M100 18v12M135 33l-8 8M138 68h12"/><path d="M100 68 66 92" stroke="#d9412f" stroke-width="8"/><circle cx="100" cy="68" r="8" ${K_}/><path ${N_} ${thin} d="M128 22 112 48l14 8-20 34"/>`,
+  helmet:`<path ${R_} d="M40 92a60 60 0 0 1 120 0z"/><path d="M88 34h24v58H88z"/><path ${K_} d="M22 92h156v14H22z"/><path ${N_} d="M56 106c4 42 84 42 88 0"/>`,
+  screen:`<path d="M22 14h156v96H22z"/><path ${S_} d="M22 14h40v96H22z"/><path ${thin} d="M32 30h20M32 44h20M32 58h14M80 34h60"/><path ${R_} d="M78 82h84v16H78z"/><path ${K_} d="M8 110h184v14H8z"/>`,
+  devices:`<path d="M10 26h116v74H10z"/>${lines(26,44,80,3)}<path ${K_} d="M2 100h132v10H2z"/><path ${S_} d="M142 44h46v92h-46z"/><path d="M158 124h14"/><path ${R_} d="M150 58h30v22h-30z"/>`,
+  locked:`<path d="M44 14h112v124H44z"/><path d="M36 14h128M36 54h128M36 98h128M36 138h128"/><path ${R_} d="M78 66h44v34H78z"/><path ${N_} d="M88 66V54a12 12 0 0 1 24 0v12"/><circle cx="100" cy="82" r="5" ${K_}/>`,
+  mag:`${paper(18,10,104,130)}${lines(34,40,70,6)}<circle cx="124" cy="74" r="38" ${S_}/><path d="M152 102 184 134" stroke-width="12"/><path ${R_} d="M102 66h44v16h-44z" ${thin}/>`,
+  tag:`<path d="M58 22h128v106H58L14 75z"/><circle cx="46" cy="75" r="8" ${K_}/><path d="M78 56h80" stroke="#8b827a" stroke-width="10"/><path d="M72 66 164 46" stroke="#d9412f" stroke-width="6"/><path ${S_} d="M80 80h70v30H80z"/><path ${thin} d="M92 95h12M112 95h24"/>`,
+  tanks:`<path ${R_} d="M10 48h38v84H10z"/><path ${S_} d="M58 28h38v104H58z"/><path d="M106 48h38v84h-38z"/><path ${K_} d="M154 28h38v104h-38z"/><path d="M4 134h192M10 48l19-14 19 14M106 48l19-14 19 14"/>`,
+  card:`<path d="M20 20h160v112H20z"/><path ${R_} d="M20 20h160v28H20z"/><path ${S_} d="M20 104h160v28H20z"/>${lines(38,66,120,2)}`,
+  valve:`<path d="M6 88h188v38H6z"/><path ${K_} d="M2 80h14v54H2zM184 80h14v54h-14z"/><path d="M92 60h16v28H92z"/><path ${S_} d="M70 82h60v50H70z"/>${wheel(100,40,34)}`,
+  tree:`<path ${K_} d="M50 132h100v12H50z"/><path d="M82 108h36v24H82z"/><path ${S_} d="M78 84h44v24H78z"/><path d="M82 60h36v24H82z"/><path ${S_} d="M78 36h44v24H78z"/><path ${R_} d="M84 12h32v24H84z"/><path d="M122 72h40M122 96h40M38 72h40"/><circle cx="164" cy="72" r="9" ${R_}/><circle cx="164" cy="96" r="9" ${R_}/><circle cx="36" cy="72" r="9" ${R_}/>`,
+  clamp:`<path d="M6 58h188v40H6z"/><path ${R_} d="M72 46h56v64H72z"/><path ${thin} d="M72 78h56"/><path ${K_} d="M82 34h12v12H82zM106 34h12v12h-12zM82 110h12v12H82zM106 110h12v12h-12z"/><path ${S_} d="M150 112q14 20 0 28-14-8 0-28z"/>`,
+  notes:`<path d="M34 16h132v124H34z"/><path ${K_} d="M50 8h10v18H50zM80 8h10v18H80zM110 8h10v18h-10zM140 8h10v18h-10z"/>${lines(52,48,96,5,18)}<path d="M50 90h70" stroke="#d9412f" stroke-width="7"/>`,
+  core:`<path ${S_} d="M14 20h172v26H14z"/><path d="M14 60h172v26H14z"/><path ${R_} d="M44 100h152v26H44z"/><path ${thin} d="M50 20v26M96 20v26M150 20v26M70 60v26M124 60v26M92 100v26M146 100v26"/>`,
+  report:`${paper(46,8,108,134)}<path ${R_} d="M62 32h56v14H62z"/>${lines(62,62,76,2)}<path ${S_} d="M62 92h76v34H62z"/><path ${thin} d="M62 109h76M100 92v34"/>`,
+  envelope:`<path d="M30 10v114h160" ${N_}/><path ${S_} d="M70 22h72v100H70z" stroke="none"/><path d="M70 18v106M142 18v106" stroke="#d9412f" stroke-dasharray="9 7"/><path ${N_} d="M36 88Q56 24 92 34T186 86"/><circle cx="58" cy="78" r="11" ${R_}/>`,
+  sheet:`<path d="M14 16h172v118H14z"/><path ${K_} d="M14 16h172v22H14z"/><path ${thin} d="M14 62h172M14 86h172M14 110h172M58 38v96M101 38v96M144 38v96"/><path ${R_} d="M101 62h43v24h-43z"/>`,
+  sieve:`<path d="M20 46h160l-18 34H38z" ${S_}/><path ${thin} d="M58 46l-6 34M84 46l-2 34M116 46l2 34M142 46l6 34"/><path ${R_} d="M46 12h20v20H46z"/><circle cx="98" cy="24" r="10" ${R_}/><path d="M128 32 142 10l14 22z" ${R_}/><circle cx="70" cy="104" r="5" ${K_}/><circle cx="100" cy="104" r="5" ${K_}/><circle cx="130" cy="104" r="5" ${K_}/><circle cx="85" cy="126" r="5" ${K_}/><circle cx="115" cy="126" r="5" ${K_}/>`,
+  lockcell:`<path d="M10 24h180v102H10z"/><path ${thin} d="M10 58h180M10 92h180M70 24v102M130 24v102"/><path ${S_} d="M70 58h60v34H70z"/><path ${R_} d="M138 80h46v38h-46z"/><path ${N_} d="M148 80V68a13 13 0 0 1 26 0v12"/><path ${thin} d="M82 75h34"/>`,
+  ticks:`<path d="M40 20h120v122H40z"/><path ${K_} d="M76 8h48v22H76z"/><path ${thin} d="M88 56h56M88 86h56M88 116h36"/><path ${N_} stroke="#d9412f" stroke-width="7" d="M54 56l8 8 14-18M54 86l8 8 14-18"/><path ${thin} d="M54 108h18v18H54z"/>`,
+  cases:`<path d="M20 90h42v42H20z"/><path ${S_} d="M79 62h42v70H79z"/><path ${R_} d="M138 30h42v102h-42z"/><path d="M8 134h184"/><path d="M8 24h184" stroke-dasharray="10 8"/>`,
+  panel:`<path d="M10 16h180v116H10z"/><circle cx="52" cy="58" r="26" ${S_}/><path d="M52 58 66 42"/><circle cx="116" cy="58" r="26" ${R_}/><path d="M116 58 96 66"/><path ${K_} d="M156 32h20v52h-20z"/>${lines(28,104,140,2)}`,
+  order:`<path ${R_} d="M8 50h50v50H8z"/><path d="M76 50h50v50H76z"/><path ${S_} d="M142 50h50v50h-50z"/><path d="M58 75h18M126 75h16M33 62v26" /><path ${N_} d="M92 66q18-10 18 4 0 8-18 16h20M158 64h18l-10 10q14 4 6 12-6 5-16 0"/>`,
+  slides:`<path ${K_} d="M10 10h180v12H10z"/><path d="M20 22h160v88H20z"/><path d="M36 40h84" stroke-width="8"/><path ${S_} d="M40 76h22v26H40z"/><path ${R_} d="M74 58h22v44H74z"/><path ${S_} d="M108 68h22v34h-22z"/><path d="M100 110v14M100 124l-28 20M100 124l28 20"/>`,
+  ask:`<path d="M34 10h132v90H106l-24 26v-26H34z"/><path ${N_} stroke="#d9412f" stroke-width="11" d="M80 42q0-18 20-18t20 16q0 12-20 18v8"/><circle cx="100" cy="82" r="5" ${R_} stroke="#d9412f"/>`,
+  nophone:`<path d="M68 8h64v134H68z"/><path ${S_} d="M78 24h44v88H78z"/><path d="M92 128h16"/><path d="M34 122 166 28" stroke="#d9412f" stroke-width="13"/>`,
+  phone:`<path d="M26 8h64v134H26z"/><path ${S_} d="M36 24h44v52H36z"/><path ${thin} d="M44 38h28M44 50h28M44 62h16"/><path d="M50 128h16"/><path ${R_} d="M128 30h28v52q-14 14-28 0z"/><path ${N_} d="M116 66q0 38 26 38t26-38M142 104v26M124 132h36"/>`,
+  book:`<path ${R_} d="M14 26h172v106H14z"/><path d="M100 34q-36-18-74-8v96q38-10 74 8 36-18 74-8V26q-38-10-74 8z"/><path d="M100 34v96"/><path ${thin} d="M42 50h40M42 68h40M42 86h26M118 50h40M118 68h40M118 86h26"/>`,
+  folder:`<path ${R_} d="M14 28h62l14 18h96v90H14z"/><path d="M34 16h112v70H34z"/>${lines(50,34,76,3)}<path ${S_} d="M14 70h172v66H14z"/><path d="M80 98h40"/>`,
+  toolbox:`<path ${N_} d="M66 50V24h68v26" stroke-width="8"/><path ${R_} d="M14 50h172v84H14z"/><path d="M14 50h172v26H14z"/><path ${K_} d="M44 68h20v18H44zM136 68h20v18h-20z"/><path ${S_} d="M76 94h48v26H76z"/>`,
+  flange:`<path d="M4 54h74v42H4z"/><path ${S_} d="M122 54h74v42h-74z"/><path ${R_} d="M70 26h22v98H70z"/><path d="M108 26h22v98h-22z"/><path d="M58 42h84M58 108h84"/><path ${K_} d="M50 35h10v14H50zM140 35h10v14h-10zM50 101h10v14H50zM140 101h10v14h-10z"/>`
+};
+const drawing = k => `<svg viewBox="0 0 200 150" aria-hidden="true" fill="#fff" stroke="#1d1712" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${DRAW[k]}</svg>`;

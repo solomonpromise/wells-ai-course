@@ -7,10 +7,11 @@ const marked = h => h.replace(/\[\[([^\]]+)\]\]/g,(x,w)=>`<button class="term" d
 const PIECE_NOTE = {role:"Who AI should be", context:"What it needs to know", task:"What you want done", format:"What it should look like", check:"How you will trust it"};
 function learnHTML(L){
   const e=L.eg;
-  return `<h2>${L.q}</h2><p class="idea">${marked(L.what)}</p>${L.good?`<div class="goodlist"><h3>What to remember</h3><ul>${L.good.map(g=>`<li>${g}</li>`).join("")}</ul></div>`:""}
-  ${L.pieces?`<div><h3>What makes a prompt strong?</h3><p>${L.pieces}</p></div><ol class="five">${PIECES.map(p=>`<li><b>${p.n}<small>${PIECE_NOTE[p.k]}</small></b><span>${p.s}</span></li>`).join("")}</ol>`:""}
-  ${e?(e.t?`<div class="eg"><div><h3>${e.t}</h3><p>${esc(e.s)}</p></div></div>`:`<div class="eg pair"><div><h3>${e.l?e.l[0]:"Weak"}</h3><p>${esc(e.no)}</p></div><div class="ok"><h3>${e.l?e.l[1]:"Strong"}</h3><p>${esc(e.yes)}</p></div></div>`):""}
-  <p class="why4"><b>Why it matters to you.</b> ${L.why}</p>`;
+  return `<div class="hero"><div class="pic">${drawing(L.d)}</div><div><h2>${L.q}</h2><p class="key">${L.key}</p></div></div>
+  <div class="told ${L.good?"":"one"}"><p class="idea">${marked(L.what)}</p>${L.good?`<div class="goodlist"><h3>What to remember</h3><ul>${L.good.map(g=>`<li>${marked(g)}</li>`).join("")}</ul></div>`:""}</div>
+  ${L.pieces?`<div><p>${L.pieces}</p></div><ol class="five">${PIECES.map(p=>`<li><b>${p.n}<small>${PIECE_NOTE[p.k]}</small></b><span>${p.s}</span></li>`).join("")}</ol>`:""}
+  ${e?(e.t?`<div class="eg one"><div><h3>${e.t}</h3><p>${esc(e.s)}</p></div></div>`:`<div class="eg pair"><div class="weak"><h3>${e.l?e.l[0]:"Weak"}</h3><p>${esc(e.no)}</p></div><div class="ok"><h3>${e.l?e.l[1]:"Strong"}</h3><p>${esc(e.yes)}</p></div></div>`):""}
+  <p class="why4"><b>Why it matters to you</b>${L.why}</p>`;
 }
 
 // ---- prepared answers ----
@@ -27,9 +28,9 @@ function answersOf(s){
 }
 const perRound = s => ["predict","sort","quiz","envelope","diagnose"].includes(s.type);
 function stepNotes(){                                             // what the AI tutor is told about the page
-  const s=CUR.s; if(!s) return "The learner is on the course outline. The seven missions are: "+MISSIONS.map(m=>`${m.t} (${m.does})`).join(" ");
+  const s=CUR.s; if(!s) return "The learner is on the course outline. The missions are: "+MISSIONS.map(m=>`${m.t} (${m.does})`).join(" ");
   const L=LEARN[s.t]||{};
-  return strip([`Mission: ${MISSIONS[CUR.m].t}. Step: ${s.t}. ${s.lead}`,`Explanation shown: ${L.what||""} ${(L.good||[]).join(" ")} ${L.pieces?PIECES.map(p=>p.n+": "+PIECE_NOTE[p.k]+".").join(" "):""}`,`Tasks: ${(s.tasks||[]).join(" ")}`,`Answers (hint first): ${answersOf(s).join(" | ")}`].join("\n")).slice(0,2400);
+  return strip([`Mission: ${MISSIONS[CUR.m].t}. Step: ${s.t}. ${s.lead}`,`Explanation shown: ${L.key||""} ${L.what||""} ${(L.good||[]).join(" ")} ${L.pieces?PIECES.map(p=>p.n+": "+PIECE_NOTE[p.k]+".").join(" "):""}`,`Tasks: ${(s.tasks||[]).join(" ")}`,`Answers (hint first): ${answersOf(s).join(" | ")}`].join("\n")).slice(0,2400);
 }
 const STOP = new Set("a an the is are was be do does did i my me you your it its of to in on for and or with what how why when where which can could should would will this that if from at by not no have has get about tell please mean means meaning explain".split(" "));
 const words = q => q.toLowerCase().replace(/[^a-z0-9&\s-]/g," ").split(/[\s-]+/).filter(w=>w.length>1&&!STOP.has(w)).map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,""):w);
@@ -113,7 +114,7 @@ function guidePane(el){
   <h3>Common questions</h3><div class="faq">${FAQ.map(f=>`<details><summary>${f[1]}</summary><p>${f[2]}</p></details>`).join("")}</div>
   <h3>Words</h3><div class="faq">${GLOSSARY.map(g=>`<details><summary>${g[0].split(",")[0]}</summary><p>${g[1]}</p></details>`).join("")}</div>`;
   const out=$(".out",el), say=h=>{ out.innerHTML=h; out.scrollIntoView({block:"nearest"}); };
-  const DO={ explain:()=>say(`<div class="ans1"><h4>${L.q}</h4><p>${strip(L.what)}</p>${L.good?`<ul>${L.good.map(g=>`<li>${g}</li>`).join("")}</ul>`:""}<p><b>What to do now.</b> ${s.lead}</p></div>`),
+  const DO={ explain:()=>say(`<div class="ans1"><h4>${L.q}</h4><p><b>${L.key}</b> ${strip(L.what)}</p>${L.good?`<ul>${L.good.map(g=>`<li>${strip(g)}</li>`).join("")}</ul>`:""}<p><b>What to do now.</b> ${s.lead}</p></div>`),
     hint:()=>{ const h=L.hints; hintAt=Math.min(hintAt+1,h.length); say(`<div class="ans1"><h4>Hint ${hintAt} of ${h.length}</h4>${h.slice(0,hintAt).map(x=>`<p>${x}</p>`).join("")}</div>`); const b=$('[data-do="hint"]',el); b.textContent=hintAt<h.length?"Another hint":"Show the hints again"; },
     answer:()=>{ const r=perRound(s)?ans[Math.min(CUR.round,ans.length-1)]:ans[0]; say(`<div class="ans1"><h4>${perRound(s)?`Answer to question ${Math.min(CUR.round,ans.length-1)+1}`:"The answer"}</h4><div>${r}</div></div>`); },
     stuck:()=>say(found([2,3,7,5,9,16].map(i=>[0,FAQ[i][1],FAQ[i][2]]))) };

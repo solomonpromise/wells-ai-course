@@ -1,6 +1,6 @@
 # Put AI to work on your wells
 
-A self-paced course that teaches AI to a busy Well, Reservoir and Facilities Management lead. Seven missions, about four hours in total. It runs in the browser on a phone or a laptop.
+A self-paced course that teaches AI to a busy Well, Reservoir and Facilities Management lead. Seven missions, about four and a half hours in total, and optional extras. It runs in the browser on a phone or a laptop.
 
 All well data in this course is made up.
 
@@ -29,6 +29,7 @@ Open `index.html` in a browser. There is nothing to install or build.
 | The well data in the exercises | `js/wells.js` |
 | How an exercise works | `js/steps.js` |
 | The look | `css/style.css` and `js/art.js` |
+| The drawings in the explanations | `js/drawings.js` |
 | Sample and example files | `files/` |
 
 The numbers in `js/wells.js`, `js/content.js` and `files/` must match. If you change a well, change all three.
@@ -54,6 +55,7 @@ Never put the key in this repository. The helper only answers the address in `AL
 - Progress is saved in the learner's browser. "Move to another device" gives a code that carries it over.
 - Apart from the AI tutor, exercises use answers written in advance and say so. The real practice is in Claude, with the sample files.
 - Each step explains the idea first. A step title in `js/content.js` must match its title in `js/guide.js`.
-- Claude's plans and button names change. Check missions 1, 6 and 7 from time to time.
+- Claude's plans and button names change. Check missions 1, 6 and 7 and the optional extras from time to time. Last checked in December 2026.
+- Progress is stored by mission and step number. Add new steps at the end of a mission, so saved progress still fits.
 - After a change, raise the number after `?v=` in `index.html`, so browsers don't keep an old copy.
 - Fonts are Hanken Grotesk and Rokkitt, under the licences in `fonts/`.
